@@ -28,6 +28,8 @@
         treesitter
         catppuccin-nvim
         lazydev-nvim
+        vim-fugitive
+        gitsigns-nvim
       ];
 
       extraTools = with pkgs; [
