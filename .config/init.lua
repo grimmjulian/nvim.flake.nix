@@ -11,6 +11,7 @@ vim.cmd.colorscheme("catppuccin")
 
 vim.lsp.enable('lua_ls')
 vim.lsp.enable('nil')
+vim.lsp.enable('r_language_server')
 
 vim.keymap.set('n', '<leader>lf', function()
   vim.lsp.buf.format({ async = true })

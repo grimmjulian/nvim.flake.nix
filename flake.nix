@@ -19,6 +19,7 @@
         vimdoc
         markdown
         yaml
+        r
       ];
 
       treesitter = pkgs.vimPlugins.nvim-treesitter.withPlugins (_: treesitterGrammars);

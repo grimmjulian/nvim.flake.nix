@@ -19,4 +19,5 @@ vim.keymap.set('n', '<leader>lf', function()
   vim.lsp.buf.format({ async = true })
 end, { desc = "Format buffer with LSP" })
 
-vim.keymap.set('n', '<leader>lqf', vim.diagnostic.setqflist, { desc = "Format buffer with LSP" })
+vim.keymap.set('n', '<leader>lqf', vim.diagnostic.setqflist, { desc = "Format buffer with LSP in quickfix" })
+vim.keymap.set('n', '<leader>lll', vim.diagnostic.setloclist, { desc = "Format buffer with LSP in loclist" })
