@@ -89,7 +89,7 @@
           pkgs.lua-language-server
           pkgs.stylua
           pkgs.nil
-          pkgs.nixfmt-rfc-style
+          pkgs.nixfmt
         ];
       };
     };
