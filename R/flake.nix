@@ -28,6 +28,8 @@
         buildInputs = [
           myR
           myNeovim
+          pkgs.air-formatter
+          pkgs.jarl
         ];
 
         shellHook = ''

@@ -7,5 +7,18 @@ vim.diagnostic.config({
     -- Optional visual tweaks:
     prefix = '■ ', -- Prefix before the diagnostic message
     spacing = 4, -- Space between the end of your code and the virtual text
+    source = "if_many",
+  },
+  loclist = {
+    format = function(diagnostic)
+      local source = diagnostic.source or "LSP"
+      return string.format("[%s] %s", source, diagnostic.message)
+    end,
+  },
+  quickfix = {
+    format = function(diagnostic)
+      local source = diagnostic.source or "LSP"
+      return string.format("[%s] %s", source, diagnostic.message)
+    end,
   },
 })
