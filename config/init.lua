@@ -17,8 +17,10 @@ local home_config = vim.fn.expand("$HOME/.config/nvim")
 
 vim.opt.rtp = vim.tbl_filter(function(path)
   return path ~= home_config and path ~= home_config .. "/"
+---@diagnostic disable-next-line: undefined-field
 end, vim.opt.rtp:get())
 
 vim.opt.packpath = vim.tbl_filter(function(path)
   return path ~= home_config and path ~= home_config .. "/"
+---@diagnostic disable-next-line: undefined-field
 end, vim.opt.packpath:get())
