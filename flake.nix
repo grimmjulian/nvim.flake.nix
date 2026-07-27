@@ -44,16 +44,11 @@
         paths = extraTools;
       };
 
-      # Bundle the .config folder into the Nix store
-      configDir = pkgs.stdenv.mkDerivation {
-        name = "isolated-nvim-config";
-        src = ./.config;
-        dontUnpack = true;
-        installPhase = ''
-          mkdir -p $out/isolated-nvim
-          cp -r $src/* $out/isolated-nvim/
-        '';
-      };
+      # Copy .config into $out, creating $out/isolated-nvim properly
+      configDir = pkgs.runCommand "isolated-nvim-config" { } ''
+        mkdir -p $out/isolated-nvim
+        cp -r ${./.config}/* $out/isolated-nvim/
+      '';
 
       # Build a custom packpath so Neovim loads all Nix-managed plugins
       packDir = pkgs.symlinkJoin {
@@ -62,20 +57,20 @@
       };
 
       cleanNvim = pkgs.writeShellScriptBin "nvim" ''
-                # Set runtime paths
-                export XDG_CONFIG_HOME="${configDir}"
-                export NVIM_APPNAME="isolated-nvim"
-                export XDG_DATA_HOME="/tmp/isolated-nvim/data"
-                export XDG_STATE_HOME="/tmp/isolated-nvim/state"
-                export XDG_CACHE_HOME="/tmp/isolated-nvim/cache"
+        # We only isolate runtime data/state/cache, NOT XDG_CONFIG_HOME!
+        export XDG_DATA_HOME="/tmp/isolated-nvim/data"
+        export XDG_STATE_HOME="/tmp/isolated-nvim/state"
+        export XDG_CACHE_HOME="/tmp/isolated-nvim/cache"
 
-        	export PATH="${extraBins}/bin:$PATH"
+        export PATH="${extraBins}/bin:$PATH"
 
-                # Pass packpath so Nix plugins are loaded into Neovim's runtime
-                exec ${neovim}/bin/nvim \
-                  --cmd "set packpath^=${packDir}" \
-                  --cmd "set rtp^=${packDir}" \
-                  "$@"
+        # Prepend both our Nix plugins AND our Nix store lua/config into Neovim's runtime path
+        exec ${neovim}/bin/nvim \
+          -u "${configDir}/isolated-nvim/init.lua" \
+          --cmd "set packpath^=${packDir}" \
+          --cmd "set rtp^=${packDir}" \
+          --cmd "set rtp^=${configDir}/isolated-nvim" \
+          "$@"
       '';
     in
     {
