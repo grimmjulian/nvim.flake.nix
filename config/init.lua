@@ -11,7 +11,6 @@ require("oil").setup({
 		show_hidden = true
 	}
 })
-require("gitsigns").setup({})
 
 -- Filter out ~/.config/nvim from rtp and packpath to prevent Home Manager bleed
 local home_config = vim.fn.expand("$HOME/.config/nvim")
