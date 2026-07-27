@@ -1,4 +1,6 @@
-vim.keymap.set("n", "<leader>ee", vim.cmd.Oil)
+vim.keymap.set("n", "<leader>ee", require("oil").open, {nowait = true, remap = false})
+vim.keymap.set("n", "<leader>ex", require("oil").open)
+vim.keymap.set("n", "<leader>tt", require("oil").open)
 
 vim.keymap.set("n", "<leader>gs", function() vim.cmd("Git") end)
 vim.keymap.set("n", "<leader>gb", function() vim.cmd.Gitsigns("blame_line") end)
@@ -13,5 +15,5 @@ vim.keymap.set('n', '<leader>lf', function()
   vim.lsp.buf.format({ async = true })
 end, { desc = "Format buffer with LSP" })
 
-vim.keymap.set('n', '<leader>lqf', vim.diagnostic.setqflist, { desc = "Format buffer with LSP in quickfix" })
-vim.keymap.set('n', '<leader>lll', vim.diagnostic.setloclist, { desc = "Format buffer with LSP in loclist" })
+vim.keymap.set('n', '<leader>lqf', vim.diagnostic.setqflist, { desc = "Open LSP diagnostics in quickfix" })
+vim.keymap.set('n', '<leader>lll', vim.diagnostic.setloclist, { desc = "Open LSP diagnostics in loclist" })

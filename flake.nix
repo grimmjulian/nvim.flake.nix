@@ -53,7 +53,7 @@
       # Copy .config into $out, creating $out/isolated-nvim properly
       configDir = pkgs.runCommand "isolated-nvim-config" { } ''
         mkdir -p $out/isolated-nvim
-        cp -r ${./.config}/* $out/isolated-nvim/
+        cp -r ${./config}/* $out/isolated-nvim/
       '';
 
       # Build a custom packpath so Neovim loads all Nix-managed plugins
