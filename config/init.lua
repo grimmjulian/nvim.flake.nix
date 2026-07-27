@@ -12,3 +12,14 @@ require("oil").setup({
 	}
 })
 require("gitsigns").setup({})
+
+-- Filter out ~/.config/nvim from rtp and packpath to prevent Home Manager bleed
+local home_config = vim.fn.expand("$HOME/.config/nvim")
+
+vim.opt.rtp = vim.tbl_filter(function(path)
+  return path ~= home_config and path ~= home_config .. "/"
+end, vim.opt.rtp:get())
+
+vim.opt.packpath = vim.tbl_filter(function(path)
+  return path ~= home_config and path ~= home_config .. "/"
+end, vim.opt.packpath:get())

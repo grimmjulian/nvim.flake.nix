@@ -72,7 +72,7 @@
 
         # Prepend both our Nix plugins AND our Nix store lua/config into Neovim's runtime path
 				exec ${neovim}/bin/nvim \
-    --cmd "set rtp=${configDir}/isolated-nvim,${packDir},${neovim}/share/nvim/runtime" \
+    --cmd "set rtp^=${configDir}/isolated-nvim,${packDir},${neovim}/share/nvim/runtime" \
     --cmd "set packpath=${packDir}" \
     -u "${configDir}/isolated-nvim/init.lua" \
     "$@"
