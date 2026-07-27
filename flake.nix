@@ -8,7 +8,7 @@
   outputs =
     { self, nixpkgs }:
     let
-      system = "x86_64-linux"; # Adjust if needed (e.g. aarch64-darwin)
+      system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
       neovim = pkgs.neovim-unwrapped;
 
@@ -19,12 +19,13 @@
         vimdoc
         markdown
         yaml
+        nix
+        bash
         r
       ];
 
       treesitter = pkgs.vimPlugins.nvim-treesitter.withPlugins (_: treesitterGrammars);
 
-      # 1. Define required Neovim plugins from Nixpkgs
       plugins = with pkgs.vimPlugins; [
         catppuccin-nvim
 
@@ -50,32 +51,35 @@
         paths = extraTools;
       };
 
-      # Copy .config into $out, creating $out/isolated-nvim properly
       configDir = pkgs.runCommand "isolated-nvim-config" { } ''
         mkdir -p $out/isolated-nvim
         cp -r ${./config}/* $out/isolated-nvim/
       '';
 
-      # Build a custom packpath so Neovim loads all Nix-managed plugins
       packDir = pkgs.symlinkJoin {
         name = "nvim-packpath";
         paths = plugins;
       };
 
+      # FIX: Join the plugins AND treesitter dependencies (parser .so files) into a single rtp target
+      rtpDir = pkgs.symlinkJoin {
+        name = "nvim-rtp";
+        paths = [ packDir ] ++ treesitter.dependencies;
+      };
+
       cleanNvim = pkgs.writeShellScriptBin "nvim" ''
-        # We only isolate runtime data/state/cache, NOT XDG_CONFIG_HOME!
         export XDG_DATA_HOME="/tmp/isolated-nvim/data"
         export XDG_STATE_HOME="/tmp/isolated-nvim/state"
         export XDG_CACHE_HOME="/tmp/isolated-nvim/cache"
 
         export PATH="${extraBins}/bin:$PATH"
 
-        # Prepend both our Nix plugins AND our Nix store lua/config into Neovim's runtime path
-				exec ${neovim}/bin/nvim \
-    --cmd "set rtp^=${configDir}/isolated-nvim,${packDir},${neovim}/share/nvim/runtime" \
-    --cmd "set packpath=${packDir}" \
-    -u "${configDir}/isolated-nvim/init.lua" \
-    "$@"
+        exec ${neovim}/bin/nvim \
+          --cmd "set packpath=${packDir}" \
+          --cmd "set rtp^=${rtpDir}" \
+          --cmd "set rtp^=${configDir}/isolated-nvim" \
+          -u "${configDir}/isolated-nvim/init.lua" \
+          "$@"
       '';
     in
     {
