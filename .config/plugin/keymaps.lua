@@ -1,10 +1,4 @@
-vim.keymap.set("n", "<leader>ee", function()
-  if vim.bo.filetype == "netrw" then
-    vim.cmd("b#")
-  else
-    vim.cmd("Ex")
-  end
-end)
+vim.keymap.set("n", "<leader>ee", vim.cmd.Oil)
 
 vim.keymap.set("n", "<leader>gs", function() vim.cmd("Git") end)
 vim.keymap.set("n", "<leader>gb", function() vim.cmd.Gitsigns("blame_line") end)

@@ -26,11 +26,17 @@
 
       # 1. Define required Neovim plugins from Nixpkgs
       plugins = with pkgs.vimPlugins; [
-        treesitter
         catppuccin-nvim
+
+        treesitter
         lazydev-nvim
+
         vim-fugitive
         gitsigns-nvim
+
+        telescope-nvim
+        plenary-nvim
+        oil-nvim
       ];
 
       extraTools = with pkgs; [
