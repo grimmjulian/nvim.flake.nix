@@ -4,6 +4,29 @@ vim.lsp.enable('r_language_server')
 vim.lsp.enable('air')
 vim.lsp.enable('jarl')
 
+vim.api.nvim_create_autocmd("LspAttach", {
+  group = vim.api.nvim_create_augroup("BufferStatusNotify", { clear = true }),
+  callback = function(args)
+    -- 1. Get attached LSPs
+    local clients = vim.lsp.get_clients({ bufnr = args.buf })
+    local lsp_names = {}
+    for _, client in ipairs(clients) do
+      table.insert(lsp_names, client.name)
+    end
+    local lsp_str = #lsp_names > 0 and table.concat(lsp_names, ", ") or "None"
+
+    -- 2. Check Treesitter status
+    local has_ts, parser = pcall(vim.treesitter.get_parser, args.buf)
+    local ts_str = (has_ts and parser) and ("T " .. parser:lang()) or "None"
+
+    -- 3. Print combined status notification
+    vim.notify(
+      string.format("󰒋 LSPs: %s | %s Treesitter", lsp_str, ts_str),
+      vim.log.levels.INFO
+    )
+  end,
+})
+
 vim.diagnostic.config({
   virtual_lines = false,
   virtual_text = {
