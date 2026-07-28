@@ -10,8 +10,11 @@ df <- data.frame(
 print(df)
 
 # Check LSP autocompletion and diagnostic warnings
-message("R environment initialized successfully!")
+                  message("R environment initialized successfully!")
 
+a = 1 
+
+ 
 my_func <- function( x,y ){
     result = x+y
     unused_var <- 10

@@ -19,6 +19,7 @@
         vimdoc
         markdown
         yaml
+        toml
         nix
         bash
         r

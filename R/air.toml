@@ -1,0 +1,11 @@
+[format]
+line-width = 80
+indent-width = 2
+indent-style = "space"
+assignment-style = "arrow" # Standardizes 'a = 1' to 'a <- 1'
+
+# Folders or files you want Air to ignore
+exclude = [
+  "renv/",
+  "vendor/",
+]

@@ -1,4 +1,5 @@
 local has_air = vim.fn.executable("air") == 1
+
 return {
   cmd = { 'R', '--slave', '-e', 'languageserver::run()' },
   filetypes = { 'r', 'rmd' },
