@@ -23,6 +23,7 @@
         nix
         bash
         r
+        typst
       ];
 
       treesitter = pkgs.vimPlugins.nvim-treesitter.withPlugins (_: treesitterGrammars);
@@ -39,6 +40,8 @@
         telescope-nvim
         plenary-nvim
         oil-nvim
+
+        typst-preview-nvim
       ];
 
       extraTools = with pkgs; [

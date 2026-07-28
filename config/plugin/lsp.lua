@@ -3,6 +3,7 @@ vim.lsp.enable('nil')
 vim.lsp.enable('r_language_server')
 vim.lsp.enable('air')
 vim.lsp.enable('jarl')
+vim.lsp.enable('tinymist')
 
 vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
   group = vim.api.nvim_create_augroup("BufferStatusNotify", { clear = true }),
